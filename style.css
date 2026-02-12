@@ -1,0 +1,141 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f5f5f5;
+    color: #333;
+    transition: background 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+    background: #222;
+    color: #f5f5f5;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.left-column {
+    width: 300px;
+    padding: 1rem;
+    background: #fff;
+    border-right: 1px solid #ddd;
+    overflow-y: auto;
+}
+
+body.dark-mode .left-column {
+    background: #333;
+    border-right: 1px solid #555;
+}
+
+.right-column {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.verse-button {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+    cursor: pointer;
+}
+
+.verse-button.selected {
+    background: #007bff;
+    color: white;
+}
+
+.collapsible-section {
+    margin-top: 1rem;
+    border-top: 1px solid #eee;
+    padding-top: 0.5rem;
+}
+
+body.dark-mode .collapsible-section {
+    border-top: 1px solid #555;
+}
+
+.collapsible-header {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0.5rem 0;
+}
+
+.collapsible-content {
+    display: none;
+    padding: 0.5rem 0;
+}
+
+.collapsible-content.active {
+    display: block;
+}
+
+.hidden {
+    display: none;
+}
+
+#verse-display {
+    min-height: 200px;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    margin-bottom: 1rem;
+}
+
+body.dark-mode #verse-display {
+    border: 1px solid #555;
+}
+
+.controls {
+    margin-bottom: 1rem;
+}
+
+.controls button {
+    padding: 0.5rem 1rem;
+    margin-right: 0.5rem;
+    cursor: pointer;
+}
+
+.history ul {
+    list-style: none;
+    padding: 0;
+}
+
+.history li {
+    padding: 0.5rem;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+body.dark-mode .history li {
+    border-bottom: 1px solid #555;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .left-column {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    body.dark-mode .left-column {
+        border-bottom: 1px solid #555;
+    }
+}
